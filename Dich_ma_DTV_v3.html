@@ -1,0 +1,148 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DTV Biology • Dịch mã</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061628;color:white;font:16px Arial}main{width:min(100%,1200px,calc((100vh - 145px)*1.778));min-width:min(100%,640px);margin:auto}canvas{width:100%;display:block}nav,footer{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:7px}button,select{font:inherit;background:#16334a;border:1px solid #345168;color:white;border-radius:9px;cursor:pointer;padding:10px}button:hover{border-color:#59ebcf}nav button{flex:auto;font-size:15px}button.on,#play{background:#58e5ca;color:#06273a;font-weight:bold}input{flex:1;min-width:90px;accent-color:#58e5ca}#time{font-variant-numeric:tabular-nums}@media(max-width:680px){button,select,nav button{font-size:13px;padding:8px}footer{gap:4px}}
+main{container-type:inline-size}nav{gap:4px;padding:5px 6px 2px;align-items:stretch}nav button{flex:auto;font:bold 14px/17px Arial;padding:5px 4px;white-space:nowrap}nav span{display:block;color:#bce0f5;font:normal 12px/16px Arial}nav .on span{color:#093f49}@container(max-width:990px){nav button{font-size:13px;padding-inline:3px}}@container(max-width:880px){nav button{flex:1 1 18%;white-space:normal}}@container(max-width:535px){nav button{flex-basis:29%;font-size:12px}}@container(max-width:360px){nav button{flex-basis:44%}}</style><main><canvas id="cv" width="1280" height="720" aria-label="Dịch mã"></canvas><nav id="tabs"></nav><footer><button id="play">Ⅱ Tạm dừng</button><button id="reset" title="Xem từ đầu">↺</button><button id="backNt" title="Lùi một bước">◀ Bước</button><button id="nextNt" title="Tiến một bước">Bước ▶</button><input id="seek" aria-label="Thời gian" type=range min=0 max=86 step=.01 value=0><span id="time"></span><select id="speed" aria-label="Tốc độ"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><button id="full" title="Toàn màn hình">⛶</button></footer></main>
+<script>
+const emblem=new Image();emblem.onload=()=>draw(t);emblem.src='data:image/webp;base64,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';
+const phases=[
+[0,'Khung đọc','Reading frame',2,'Tìm AUG từ đầu 5′. Bốn nucleotide ACUG đứng trước AUG không được dịch mã. Để hoàn tất ví dụ, mô hình thêm C và UAA vào đoạn mRNA của bài Phiên mã.'],
+[6,'Mở đầu','Initiation',12,'Tiểu đơn vị nhỏ kết hợp với mRNA và tRNA mở đầu. Anticodon 3′–UAC–5′ bắt cặp với AUG. Tiểu đơn vị lớn tham gia, tRNA mang methionine ở vị trí P.'],
+[14,'Không khớp','Mismatch',18,'tRNA mang leucine có anticodon 3′–GAA–5′. Khi thử bắt cặp với 5′–CCU–3′, A ở giữa đối diện C. Cặp này không bổ sung nên tRNA rời đi, vẫn mang leucine.'],
+[24,'Bắt cặp','Codon recognition',28,'tRNA mang proline vào vị trí A. Anticodon 3′–GGA–5′ bắt cặp với codon 5′–CCU–3′. Mỗi codon được đọc theo chiều 5′ → 3′.'],
+[29,'Liên kết peptide','Peptide bond',32,'Ribosome xúc tác tạo liên kết peptide. Met liên kết với Pro. Chuỗi Met–Pro gắn với tRNA ở A, còn tRNA ở P đã nhả Met. Vị trí các amino acid được giữ cố định để dễ theo dõi.'],
+[33,'Dịch chuyển','Translocation',36,'Ribosome tiến một codon về phía đầu 3′. tRNA mang chuỗi chuyển từ A sang P. tRNA trống chuyển từ P sang E rồi rời ribosome.'],
+[38,'Kéo dài','Elongation',44,'Mỗi chu kì thêm một amino acid vào đầu C của chuỗi. Hãy theo dõi tRNA vào A, chuỗi được chuyển sang A và ribosome tiến thêm ba nucleotide.'],
+[68,'Kết thúc','Termination',71,'UAA đi vào vị trí A. Yếu tố giải phóng nhận biết codon kết thúc. UAA không mã hóa amino acid và không có tRNA tương ứng.'],
+[73,'Giải phóng','Release',76,'Chuỗi polypeptide được giải phóng khỏi tRNA ở vị trí P. Các tiểu đơn vị ribosome tách ra, giải phóng tRNA và mRNA.'],
+[79,'Kết quả','Product',82,'Từ AUG đến UAA có 6 codon, trong đó 5 codon mã hóa 5 amino acid. Chuỗi có 4 liên kết peptide. Đọc chuỗi từ đầu N đến đầu C.']];
+const c=cv.getContext('2d'),old='#84caff',fresh='#55ecc7',rna='#ffc35f',ink='#061628',white='#f3f9ff',soft='#c2d7e8',colors={A:'#63e6ae',T:'#ff8e9d',G:'#ffd05d',C:'#76bfff',U:'#dfadff'},comp={A:'T',T:'A',G:'C',C:'G'};
+let t=0,last=0,running=true;
+function text(s,x,y,n,color=white,align='center',w=700){c.fillStyle=color;c.textAlign=align;c.font=w+' '+n+'px Liberation Sans, Arial';c.fillText(s,x,y)}
+function bar(x,y,u,z,col,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,z);c.stroke()}
+function box(x,y,w,h,col,r=9){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function arrow(x,u,y,col){let d=Math.sign(u-x);bar(x,y,u,y,col,4);for(let a of [-1,1])bar(u,y,u-10*d,y+7*a,col,4)}
+function base(b,x,y,primer=false){
+if(primer)box(x-21,y-20,42,40,rna);
+box(x-18,y-17,36,34,colors[b],7);text(b,x,y+9,25,ink)}
+function bonds(x,y,b){
+let n='GC'.includes(b)?3:2;for(let j=0;j<n;j++)bar(x-10,y+(j-(n-1)/2)*7,x+10,y+(j-(n-1)/2)*7,'#98b2cb',2.5)}
+const cod=['AUG','CCU','AGC','AUU','AGC','UAA'],aa=['Met','Pro','Ser','Ile','Ser'],names=['Methionine','Proline','Serine','Isoleucine','Serine'],tone=['#ffcf62','#ff91ae','#6ee6ce','#a7baff','#6ee6ce'],X=i=>318+i*151;
+function acid(i,x,y){box(x-31,y-19,62,38,tone[i],19);text(aa[i],x,y+8,21,ink)}
+function draw(timeSec){let wrong=timeSec>=14&&timeSec<24,v=wrong?14:timeSec>=24?timeSec-10:timeSec;
+let k=phases.findLastIndex(p=>p[0]<=timeSec),p=phases[k],clamp=z=>Math.max(0,Math.min(1,z)),e=z=>clamp(z)**2*(3-2*clamp(z)),fade=e((v-65)/3),release=e((v-63)/3);
+c.lineCap='round';box(0,0,1280,720,ink,0);
+if(emblem.naturalWidth)c.drawImage(emblem,35,7,59,59);
+text('DTV Biology',106,45,21,fresh,'left');text('Dịch mã',275,48,32,white,'left');text('TRANSLATION   /   mRNA → POLYPEPTIDE',1240,45,20,soft,'right');
+bar(35,73,1245,73,'#28445c',2);
+let i=Math.min(3,Math.max(0,Math.floor((v-18)/10))),z=v-(i?18+i*10:14),arrive=e(z/3),transfer=e((z-(i?3.5:5))/2.5),shift=e((z-(i?6:9))/2.3),out=e((z-(i?8.3:11.3))/1.65);
+if(v<14)arrive=0;
+let center=X(i+shift),active=v<14?0:v>=58?5:i+1;
+text('mRNA   5′ → 3′',36,112,22,fresh,'left');
+if(v<69){
+for(let [a,b] of ['E  •  Thoát','P  •  Giữ chuỗi','A  •  Tiếp nhận'].entries())text(b,318+a*202,112,20,soft);
+text(wrong?'CCU  •  Thử tRNA mang Leu':v<6?'Tìm codon mở đầu':v>=63?'5 amino acid':cod[active]+'   →   '+(names[active]||'Kết thúc'),1238,112,22,rna,'right')
+}else text('5 amino acid    /    4 liên kết peptide',1235,112,22,rna,'right');
+c.save();c.globalAlpha=e((v-6)/2)*(1-fade);
+box(center-220,405+fade*70,440,78,'#225679',38);
+c.globalAlpha=e((v-10)/2)*(1-fade);
+box(center-221,232-75*fade,442,177,'#173e51',58);c.strokeStyle='#468497';c.lineWidth=3;c.stroke();
+for(let a=-1;a<=1;a++){
+let x=center+a*151;box(x-68,244-75*fade,136,150,'#0e2c42',32);
+text('EPA'[a+1],x-48,277-75*fade,22,fresh)
+}c.restore();
+bar(50,456,1150,456,fresh,6);
+text('5′',28,441,21,fresh);text('3′',1175,441,21,fresh);
+for(let j=0;j<4;j++){c.save();c.globalAlpha=.66;base('ACUG'[j],64+43*j,431);c.restore()}
+for(let j=0;j<6;j++){
+let x=X(j);
+if(j===active&&v<63){box(x-66,407,132,48,j===5?'#ff937e':rna,11)}
+for(let m=0;m<3;m++)base(cod[j][m],x+(m-1)*42,431);
+text(cod[j],x,493,21,j===5?'#ffa88e':j===0?fresh:soft);
+if(v>=69||v<6)text(j===5?'Kết thúc':v<6?(j?'':'Mở đầu'):names[j],x,526,18,j===5?'#ffa88e':tone[j]);
+}
+if(v<6||v>=69){
+text('Không dịch mã',125,493,18,soft);
+bar(X(4)+24,462,X(5)+60,462,rna,4);
+text('+ CUAA',1211,496,17,rna);
+}
+function carrier(j,amount,leaving=0,bad=false){
+if(amount<=0)return;
+let x=X(j)-leaving*50,y=-(1-amount)*42-leaving*60;
+if(bad){x+=230*(1-amount);y=-7-(1-amount)*32}
+c.save();c.globalAlpha=amount*(1-leaving);c.translate(x,y);
+let col=bad?'#ff927c':'#6acaf2';
+if(bad){box(-31,162,62,38,col,19);text('Leu',0,189,21,ink)}
+bar(0,(j===i?transfer:release)>.96?237:200,0,347,col,10);
+for(let d of [-1,1]){
+bar(0,278,31*d,297,col,9);bar(31*d,297,0,317,col,9);
+box(31*d-13,284,26,26,col,12);box(31*d-6,291,12,12,ink,6)}
+box(-25,245,50,25,col);text('tRNA',0,263,16,ink);
+bar(-42,345,42,345,col,6);
+for(let m=0;m<3;m++){
+let a=(m-1)*42,b=cod[j][m],u={A:'U',U:'A',C:'G',G:'C'}[b];
+if(bad)u='GAA'[m];
+if(bad&&m===1)box(a-21,346,42,42,'#ff433d');
+base(u,a,367);
+if(bad){if(amount===1&&m===1){bar(-7,396,7,410,'#ff554e',5);bar(7,396,-7,410,'#ff554e',5)}continue}
+if(amount===1&&!leaving)bonds(a,399,b)
+}
+text('3′',-65,349,15,soft);text('5′',65,349,15,soft);c.restore()
+}
+if(v<6){
+text('Tìm AUG rồi chia mRNA thành từng bộ ba',640,222,33,white);
+text('Đoạn gốc  •  ACUGAUGCCUAGCAUUAG',640,279,23,soft);
+text('Bổ sung  •  C để hoàn tất AGC và UAA để kết thúc',640,323,22,rna);
+arrow(260,376,384,rna)
+}
+let init=e((v-7)/3);
+if(wrong){
+carrier(1,e((timeSec-14)/2.4)*(1-e((timeSec-20)/3.5)),0,true);
+box(758,170,433,213,'#172e45',18);
+text('Kiểm tra vị trí thứ hai',974,209,23,white);
+text('Anticodon',837,260,20,soft);text('Codon',837,321,20,soft);
+for(let j=0;j<3;j++){let x=975+j*54;base('GAA'[j],x,252);base('CCU'[j],x,313);text(j===1?'×':'✓',x,290,24,j===1?'#ff8276':fresh)}
+text('3′',935,259,19,old);text('5′',1124,259,19,old);text('5′',935,320,19,fresh);text('3′',1124,320,19,fresh);
+text('A và C không bổ sung',975,366,22,'#ff9482')
+}
+carrier(i,init,out);carrier(i+1,arrive,fade);
+if(v>=58&&v<68){
+let rf=e((v-58)/2)*(1-fade);c.save();c.globalAlpha=rf;box(X(5)-55,277,110,108,'#ffc16b',23);
+text('Yếu tố',X(5),321,20,ink);text('giải phóng',X(5),350,18,ink);c.restore()
+}
+let pts=[];
+for(let j=0;j<=i;j++){
+let x=X(j),y=181;
+pts.push([x,y])}
+if(arrive)pts.push([X(i+1),181-42*(1-arrive)]);
+pts=pts.map(([x,y],j)=>[x,y-23*release]);
+c.save();c.globalAlpha=init;
+for(let j=1;j<pts.length;j++){
+let f=j<=i?1:transfer;
+if(f===1)bar(...pts[j-1],...pts[j],white,5);
+else if(f>0){
+let [x,y]=pts[j-1],[u,w]=pts[j];
+bar(x+29,y,x+29+(u-x-58)*f,y+(w-y)*f,rna,5)
+}}
+pts.forEach(([x,y],j)=>{c.globalAlpha=init*(j===i+1?arrive:1);acid(j,x,y)});
+if(v>=67){text('N',263,166,22,soft);text('C',977,166,22,soft)}
+c.restore();
+if(v>=69){
+text('Chuỗi polypeptide',640,259,25,fresh);
+text('Met   –   Pro   –   Ser   –   Ile   –   Ser',640,311,29,white);
+text('UAA chỉ báo hiệu kết thúc',640,364,22,soft)
+}
+if(!wrong&&v>=12&&v<63){let lx=center<635?1090:127;text('Anticodon',lx,259,22,old);text('3′ → 5′',lx,287,19,soft);text('Codon',lx,347,22,fresh);text('5′ → 3′',lx,375,19,soft)}
+if(v>=6&&v<69)text(wrong?(timeSec<20?'Không khớp • Không hình thành liên kết peptide':'tRNA rời vị trí A cùng leucine'):v<10?'Tiểu đơn vị nhỏ':v>=63?'Giải phóng chuỗi':v>=58?'UAA  •  Không có tRNA':v<14?'Anticodon 3′–UAC–5′ bắt cặp với AUG':shift>0?'Ribosome dịch chuyển 3 nucleotide →':transfer>0?'Hình thành liên kết peptide':'Anticodon của tRNA bắt cặp với codon trên mRNA',640,535,21,fresh);
+box(32,554,1216,147,'#103049',17);text(p[1],51,613,26,fresh,'left');text(p[2],58,649,20,soft,'left');
+bar(330,575,330,680,'#355472',2);let rows=[],s='';
+for(let w of p[4].split(' ')){c.font='23px Liberation Sans, Arial';if(c.measureText(s+w).width>850){rows.push(s);s=''}s+=w+' '}rows.push(s);
+rows.forEach((s,i)=>text(s,358,635+(i-(rows.length-1)/2)*31,23,white,'left',500));
+[...tabs.children].forEach((b,i)=>b.classList.toggle('on',i===k));seek.value=timeSec;time.textContent=Math.floor(timeSec)+' / 86 s';play.textContent=running?'Ⅱ Tạm dừng':'▶ Phát'}
+function jump(s){running=false;t=s;draw(t)}
+phases.forEach((p,i)=>{let b=document.createElement('button');b.textContent=p[1];let sub=document.createElement('span');sub.lang='en';sub.textContent=p[2];b.append(sub);b.onclick=()=>{jump(p[3])};tabs.append(b)});
+let marks=[0,6,10,13,14,18,20,22,24,28,32,36,38,41,44,47,48,51,54,57,58,61,64,67,68,71,73,76,79,86];
+backNt.onclick=()=>jump(marks.findLast(a=>a<t-.0001)??0);
+nextNt.onclick=()=>jump(marks.find(a=>a>t+.0001)??86);
+play.onclick=()=>{if(t>=86)t=0;running=!running;draw(t)};reset.onclick=()=>{t=0;running=true};seek.oninput=()=>jump(+seek.value);full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+function tick(now){if(running){t+=Math.min(.1,(now-last)/1000)*+speed.value;if(t>=86){t=86;running=false}draw(t)}last=now;requestAnimationFrame(tick)}draw(0);requestAnimationFrame(tick)
+</script></html>
